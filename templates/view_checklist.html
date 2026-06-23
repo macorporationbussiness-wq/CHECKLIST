@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% block title %}View Checklist{% endblock %}
+{% block content %}
+<div class="checklist-card card shadow p-4 mx-auto">
+    <h2 class="mb-3 text-center">Edit Checklist</h2>
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <input type="text" class="form-control" id="heading" value="{{ checklist.heading }}" placeholder="Enter checklist heading">
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3 align-items-end">
+        <div class="col-md-4">
+            <label for="start-date" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="start-date">
+        </div>
+        <div class="col-md-4">
+            <label for="end-date" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="end-date">
+        </div>
+        <div class="col-md-4 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-primary" id="add-column"><i class="bi bi-plus-circle"></i> Add Column</button>
+            <button type="button" class="btn btn-primary" id="add-row"><i class="bi bi-plus-circle"></i> Add Row</button>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div></div>
+        <div id="day-counts" class="fw-bold"></div>
+    </div>
+    <div class="table-responsive mb-3">
+        <table class="table table-bordered align-middle text-center" id="checklist-table">
+            <thead>
+                <tr id="header-row">
+                    <th class="date-col">Date</th>
+                    <th class="day-col">Day</th>
+                    {% set goals = checklist.items|map(attribute='goal')|unique|list %}
+                    {% for goal in goals %}
+                        <th class="goal-header">{{ goal }}</th>
+                    {% endfor %}
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="checklist-body">
+                {% set dates = checklist.items|map(attribute='date')|unique|list %}
+                {% for date in dates %}
+                <tr>
+                    <td class="date-col"><input type="date" class="form-control date-input" value="{{ date }}" readonly></td>
+                    <td class="day-col"><input type="text" class="form-control day-input" value="{{ checklist.items|selectattr('date', 'equalto', date)|map(attribute='day')|list|first }}" readonly></td>
+                    {% for goal in goals %}
+                        {% set item = (checklist.items|selectattr('date', 'equalto', date)|selectattr('goal', 'equalto', goal)|list|first) %}
+                        <td>
+                        {% if item %}
+                            <input type="checkbox" class="form-check-input" data-item-id="{{ item.id }}" {% if item.status %}checked{% endif %}>
+                        {% endif %}
+                        </td>
+                    {% endfor %}
+                    <td><button type="button" class="btn btn-success btn-sm save-row-btn">Save</button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-primary" id="save-checklist">Save</button>
+        <button type="button" class="btn btn-outline-secondary" id="clear-checklist">Clear</button>
+        <button type="button" class="btn btn-secondary" id="print-checklist">Print</button>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">Back to History</a>
+    </div>
+</div>
+<script>
+// --- JS logic copied from create_checklist.html for full feature parity ---
+// Main Save button: gather all checklist data and send to backend
+function saveChecklist() {
+    const heading = document.querySelector('input[placeholder="Enter checklist heading"]').value;
+    const items = [];
+    document.querySelectorAll('#checklist-body tr').forEach(tr => {
+        tr.querySelectorAll('td input[type="checkbox"]').forEach(cb => {
+            items.push({
+                id: cb.dataset.itemId,
+                status: cb.checked
+            });
+        });
+    });
+    fetch(window.location.pathname, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({heading, items})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            alert('Checklist saved!');
+            window.location.href = '/history';
+        } else {
+            alert('Error saving checklist.');
+        }
+    });
+}
+document.getElementById('save-checklist').addEventListener('click', saveChecklist);
+// Row Save button handler (event delegation)
+document.getElementById('checklist-table').addEventListener('click', function(e) {
+    if (e.target.classList.contains('save-row-btn')) {
+        saveChecklist();
+    }
+});
+// Day count system
+function updateDayCount() {
+    const goals = Array.from(document.querySelectorAll('#header-row th.goal-header'));
+    const rows = document.querySelectorAll('#checklist-body tr');
+    let count = 0;
+    rows.forEach(tr => {
+        const checkboxes = tr.querySelectorAll('td input[type="checkbox"]');
+        if (checkboxes.length === goals.length && Array.from(checkboxes).every(cb => cb.checked)) {
+            count++;
+        }
+    });
+    document.getElementById('day-counts').textContent = 'Day Count: ' + count + ' / ' + rows.length;
+}
+document.getElementById('checklist-table').addEventListener('change', function(e) {
+    if (e.target.type === 'checkbox') updateDayCount();
+});
+// (Removed JS that overwrites or clears table rows/columns)
+// Print checklist card only
+document.getElementById('print-checklist').addEventListener('click', function () {
+    const checklistCard = document.querySelector('.checklist-card');
+    const printWindow = window.open('', '', 'width=900,height=700');
+    printWindow.document.write('<html><head><title>Checklist</title>');
+    document.querySelectorAll('link[rel=stylesheet],style').forEach(link => {
+        printWindow.document.write(link.outerHTML);
+    });
+    printWindow.document.write('</head><body>');
+    printWindow.document.write(checklistCard.outerHTML);
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+    }, 500);
+});
+function weekdayName(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { weekday: 'long' });
+}
+// Add column (goal)
+document.getElementById('add-column').addEventListener('click', function () {
+    const name = prompt('Enter goal/habit name:');
+    if (!name) return;
+    const th = document.createElement('th');
+    th.className = 'goal-header';
+    th.textContent = name;
+    document.getElementById('header-row').appendChild(th);
+    document.querySelectorAll('#checklist-body tr').forEach(tr => {
+        const td = document.createElement('td');
+        td.innerHTML = '<input type="checkbox" class="form-check-input">';
+        tr.appendChild(td);
+    });
+});
+// Generate rows for all dates between start and end
+function generateRowsForDateRange() {
+    const start = document.getElementById('start-date').value;
+    const end = document.getElementById('end-date').value;
+    const tbody = document.getElementById('checklist-body');
+    tbody.innerHTML = '';
+    if (!start || !end || start > end) return;
+    let d = new Date(start);
+    const endD = new Date(end);
+    while (d <= endD) {
+        const dateStr = d.toISOString().split('T')[0];
+        const dayStr = weekdayName(dateStr);
+        const tr = document.createElement('tr');
+        const tdDate = document.createElement('td');
+        tdDate.className = 'date-col';
+        tdDate.innerHTML = `<input type="date" class="form-control date-input" value="${dateStr}">`;
+        tr.appendChild(tdDate);
+        const tdDay = document.createElement('td');
+        tdDay.className = 'day-col';
+        tdDay.innerHTML = `<input type="text" class="form-control day-input" readonly value="${dayStr}">`;
+        tr.appendChild(tdDay);
+        document.querySelectorAll('#header-row th.goal-header').forEach(() => {
+            const td = document.createElement('td');
+            td.innerHTML = '<input type="checkbox" class="form-check-input">';
+            tr.appendChild(td);
+        });
+        const tdSave = document.createElement('td');
+        tdSave.innerHTML = '<button type="button" class="btn btn-success btn-sm save-row-btn">Save</button>';
+        tr.appendChild(tdSave);
+        tbody.appendChild(tr);
+        d.setDate(d.getDate() + 1);
+    }
+}
+document.getElementById('start-date').addEventListener('change', generateRowsForDateRange);
+document.getElementById('end-date').addEventListener('change', generateRowsForDateRange);
+// Date -> day autofill
+document.getElementById('checklist-table').addEventListener('change', function (e) {
+    if (e.target.classList.contains('date-input')) {
+        const dayField = e.target.closest('tr').querySelector('.day-input');
+        dayField.value = e.target.value ? weekdayName(e.target.value) : '';
+    }
+});
+</script>
+{% endblock %}

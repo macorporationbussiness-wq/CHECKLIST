@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Home - Daily Checklist{% endblock %}
+{% block content %}
+<section class="hero text-center py-5">
+    <h1 class="display-4">Stay Organized, Stay Productive</h1>
+    <p class="lead">Create daily checklists, track your goals and never miss a task.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg btn-animated">Get Started</a>
+</section>
+
+<section class="features py-5">
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <h3>Responsive</h3>
+            <p>Works on mobile, tablet, and desktop seamlessly.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <h3>Track Progress</h3>
+            <p>Save your checklist and view history easily.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <h3>Dark/Light Mode</h3>
+            <p>Toggle between themes for your comfort.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about py-5">
+    <h2>About Us</h2>
+    <p>We aim to help you manage daily tasks with ease and simplicity.</p>
+</section>
+
+<section class="contact py-5">
+    <h2>Contact Us</h2>
+    <form method="post" action="{{ url_for('contact') }}">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</section>
+{% endblock %}

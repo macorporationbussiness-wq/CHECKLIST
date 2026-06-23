@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Daily Checklist{% endblock %}
+{% block content %}
+<div class="d-flex" id="wrapper">
+    <!-- Sidebar
+    -->
+    <div class="border-end bg-white" id="sidebar-wrapper">
+        <div class="sidebar-heading border-bottom bg-light">Menu</div>
+        <div class="list-group list-group-flush">
+            <a href="{{ url_for('dashboard') }}" class="list-group-item list-group-item-action list-group-item-light p-3">Dashboard</a>
+            <a href="{{ url_for('create_checklist') }}" class="list-group-item list-group-item-action list-group-item-light p-3">Create Checklist</a>
+            <a href="{{ url_for('history') }}" class="list-group-item list-group-item-action list-group-item-light p-3">History</a>
+            <a href="{{ url_for('settings') }}" class="list-group-item list-group-item-action list-group-item-light p-3">Settings</a>
+            <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action list-group-item-light p-3">Logout</a>
+        </div>
+    </div>
+    <!-- Page content wrapper
+    -->
+    <div id="page-content-wrapper">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container-fluid">
+                <button class="btn btn-primary btn-animated" id="sidebarToggle">☰</button>
+                <span class="ms-3">Welcome, {{ session.get('username') }}</span>
+            </div>
+        </nav>
+        <div class="container-fluid mt-4">
+            <h1 class="mt-4">Dashboard</h1>
+            <p>Use the sidebar to navigate.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

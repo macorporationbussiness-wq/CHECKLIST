@@ -1,0 +1,323 @@
+/* Beautiful tick for checklist checkboxes */
+.table tbody td input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #bbb;
+    border-radius: 7px;
+    background: #fff;
+    outline: none;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    vertical-align: middle;
+    margin: 0 4px;
+    cursor: pointer;
+    display: inline-block;
+}
+.table tbody td input[type="checkbox"]:checked {
+    border-color: #28a745;
+    background: #eaffea;
+}
+.table tbody td input[type="checkbox"]:checked::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 9px;
+    height: 16px;
+    border: solid #28a745;
+    border-width: 0 4px 4px 0;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 2px #eaffea;
+    animation: tickPop 0.2s;
+}
+@keyframes tickPop {
+    0% { transform: scale(0.5) rotate(45deg); opacity: 0; }
+    80% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+    100% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+html[data-theme='dark'] .table tbody td input[type="checkbox"] {
+    background: #232323;
+    border-color: #444;
+}
+html[data-theme='dark'] .table tbody td input[type="checkbox"]:checked {
+    background: #1e2e1e;
+    border-color: #4be37a;
+}
+html[data-theme='dark'] .table tbody td input[type="checkbox"]:checked::after {
+    border-color: #4be37a;
+    box-shadow: 0 0 0 2px #1e2e1e;
+}
+/* Basic custom styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body, input, button, select, textarea {
+    font-family: 'Inter', sans-serif;
+}
+
+/* navbar brand styling */
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    color: var(--bs-primary) !important;
+}
+.navbar-brand:hover {
+    color: var(--bs-primary-dark) !important;
+    text-decoration: none;
+}
+
+/* navbar link color adjustments */
+.navbar-nav .nav-link {
+    color: var(--bs-body-color) !important;
+}
+.navbar-nav .nav-link:hover {
+    color: var(--bs-primary) !important;
+}
+
+html[data-theme='dark'] .navbar-brand {
+    color: #fff !important;
+}
+html[data-theme='dark'] .navbar-nav .nav-link {
+    color: #ddd !important;
+}
+html[data-theme='dark'] .navbar-nav .nav-link:hover {
+    color: #fff !important;
+}
+
+/* Sidebar dark mode fix */
+html[data-theme='dark'] #sidebar-wrapper {
+    background: #181818 !important;
+    color: #e0e0e0 !important;
+    border-right: 1px solid #222 !important;
+}
+html[data-theme='dark'] #sidebar-wrapper .sidebar-heading,
+html[data-theme='dark'] #sidebar-wrapper .list-group-item {
+    background: #181818 !important;
+    color: #e0e0e0 !important;
+    border-color: #222 !important;
+}
+html[data-theme='dark'] #sidebar-wrapper .list-group-item:hover,
+html[data-theme='dark'] #sidebar-wrapper .list-group-item.active {
+    background: #232323 !important;
+    color: #fff !important;
+}
+
+html[data-theme='dark'] {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+html[data-theme='dark'] .bg-light {
+    background-color: #1f1f1f !important;
+}
+html[data-theme='dark'] .navbar-light .navbar-nav .nav-link {
+    color: rgba(255,255,255,.8);
+}
+html[data-theme='dark'] .table {
+    color: #e0e0e0;
+}
+
+/* sidebar styles */
+#wrapper {
+    display: flex;
+}
+#sidebar-wrapper {
+    min-width: 250px;
+    transition: margin 0.25s ease-out;
+}
+#page-content-wrapper {
+    width: 100%;
+}
+#sidebar-wrapper.collapsed {
+    margin-left: -250px;
+}
+
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: -250px;
+    }
+    #sidebar-wrapper.show {
+        margin-left: 0;
+    }
+}
+
+/* responsive table */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* sticky first two columns */
+.date-col {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 2;
+    min-width: 100px;
+}
+.day-col {
+    position: sticky;
+    left: 100px;
+    background: #fff;
+    z-index: 2;
+    min-width: 100px;
+}
+
+.goal-header {
+    min-width: 120px;
+}
+
+/* modern card for checklist container */
+.checklist-card {
+    max-width: 900px;
+    margin-top: 30px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* header background and bold text */
+.table thead th {
+    background-color: var(--bs-gray-200);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* big checkbox cells and highlight when checked */
+.table tbody td input[type="checkbox"] {
+    transform: scale(1.4);
+    cursor: pointer;
+}
+.table tbody tr td input[type="checkbox"]:checked {
+    background-color: var(--bs-success-bg-subtle);
+}
+
+/* buttons styling */
+.btn, .btn-lg {
+    border-radius: 25px;
+    transition: transform .2s, background-color .2s, box-shadow .2s;
+}
+.btn {
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+/* apply subtle pulse to all buttons for animation */
+.btn {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* dark mode adjustments */
+html[data-theme='dark'] {
+    --bs-body-bg: #121212;
+    --bs-body-color: #e0e0e0;
+    --bs-gray-200: #2c2c2c;
+    --bs-success-bg-subtle: rgba(40,167,69,0.2);
+}
+
+/* animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+input, .form-control {
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+input:focus, .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13,110,253,0.25);
+    border-color: #0d6efd;
+}
+
+html[data-theme='dark'] .card {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+html[data-theme='dark'] .table thead th {
+    background-color: #2c2c2c;
+}
+
+/* Checklist Table UI Styles */
+.checklist-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 30px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease-in-out;
+}
+html[data-theme='dark'] .checklist-card {
+    background: #232323;
+    color: #e0e0e0;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.goal-header {
+    min-width: 120px;
+    text-align: center;
+}
+.date-col, .day-col {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 2;
+    min-width: 110px;
+}
+.day-col {
+    left: 110px;
+}
+html[data-theme='dark'] .date-col, html[data-theme='dark'] .day-col {
+    background: #232323;
+}
+
+.table thead th, .table tbody td {
+    vertical-align: middle;
+}
+
+.table tbody td input[type="checkbox"] {
+    transform: scale(1.7);
+    cursor: pointer;
+    accent-color: #0d6efd;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0d6efd33;
+    background: #fff;
+    border-radius: 4px;
+    border: 2px solid #0d6efd;
+    margin: 0 6px;
+}
+.table tbody tr td input[type="checkbox"]:checked {
+    background-color: var(--bs-success-bg-subtle);
+}
+
+@media (max-width: 600px) {
+    .checklist-card {
+        padding: 0.5rem;
+    }
+    .table-responsive {
+        border-radius: 0.5rem;
+    }
+    .goal-header, .date-col, .day-col {
+        min-width: 90px;
+        font-size: 0.95rem;
+    }
+    .table thead th, .table tbody td {
+        padding: 0.4rem;
+    }
+}
+}
